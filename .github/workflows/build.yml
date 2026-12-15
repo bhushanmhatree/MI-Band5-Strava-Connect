@@ -1,5 +1,5 @@
 name: Build
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -8,6 +8,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew testDebugUnitTest assembleDebug
+        with: { gradle-version: "8.11.1" }
+      - run: gradle testDebugUnitTest assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
-        with: { name: debug-apk, path: app/build/outputs/apk/debug/*.apk }
+        with: { name: MiBand5StravaConnect-debug, path: app/build/outputs/apk/debug/*.apk }
