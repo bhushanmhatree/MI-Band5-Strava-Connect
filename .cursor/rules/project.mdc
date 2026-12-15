@@ -1,0 +1,10 @@
+---
+alwaysApply: true
+---
+- Kotlin, Jetpack Compose, minSdk 34. Android 14+ only.
+- All band access goes through `BandSource`. Never call BLE from UI or sync code.
+- Never log health data, tokens or Strava secrets. Secrets live in local.properties only.
+- Every written record needs a stable id (clientRecordId / Strava external_id) so syncs are idempotent.
+- Every Strava activity must mention "Mi Band 5" (name, description, TCX Creator).
+- Keep changes small; add a unit test for pure logic (TcxBuilder, mappers).
+- License is AGPL-3.0 (Gadgetbridge-derived code). Keep attribution headers.
