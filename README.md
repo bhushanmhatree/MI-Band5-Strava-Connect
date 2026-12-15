@@ -9,8 +9,8 @@ No Zepp Life, no Strava-side juggling, no extra Health Connect app (built into A
 ## Setup
 1. Create a Strava API app (strava.com/settings/api), callback domain `callback`.
 2. Add to `local.properties`: `strava.clientId=...` and `strava.clientSecret=...`
-3. Open in Android Studio / Cursor terminal: `gradle wrapper` (once), then `./gradlew installDebug`.
-4. In the app: Connect Strava -> Allow Health Connect -> Sync now (demo data).
+3. Use the GitHub Actions **Build** workflow to produce the debug APK, then download the `MiBand5StravaConnect-debug` artifact.
+4. Install that APK, then in the app: Connect Strava -> Allow Health Connect -> Sync now (demo data).
 5. In Samsung Health: Settings -> Health Connect -> allow it to read from this app.
 
 Status and roadmap: [docs/PLAN.md](docs/PLAN.md). License: AGPL-3.0.
